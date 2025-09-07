@@ -1,0 +1,35 @@
+Dinâmica de Desenvolvimento de Software
+
+
+Thiago Souza, 04/09/25
+
+Instrução
+
+A atividade tem duração de 3 horas.
+A linguagem pode ser a de maior facilidade, por exemplo Python.
+Evite usar frameworks como Django e Flask. Utiliza os recursos da “Standard Library” ou bibliotecas pontuais quando necessário.
+Compartilha-se a tela, para poder acompanhar o trabalho.
+Fique à vontade. Você escolhe quando quiser trabalhar em silêncio e quando quiser comentar seus passos, reflexões e decisões.
+
+Requisitos
+
+R1: Será implementado um pequeno sistema cliente-servidor, que permite transferir arquivos via socket UDP. 
+R2: O servidor possui API HTTP na porta 80, com os seguintes endpoints
+POST /transfer
+body: { “file”: “nome arquivo”, “md5”: “checksum md5”, sizeKbytes: “tamanho do arquivo em kbytes” }
+response-body: transferID (único)
+PATCH /transfer/transferID
+status-code: 204 se arquivo foi recebido corretamente; 400 se arquivo não foi recebido corretamente; 404 se o transfer não existe
+GET /stats
+body: { “fileCount”: “número de arquivos transferidos”, “clientCount”: “número de clientes identificados via endereço IP” }
+R3: O servidor salva o arquivo, em diretório central, usando o nome informado pelo cliente, eventualmente com sufixo, caso o nome já exista no servidor.
+R4: Se o servidor detectar que o arquivo foi corrompido na transmissão, ele não salvará o arquivo.
+R5: O servidor deve atender requisições e transferências simultâneas.
+R6: O cliente é um programa de linha de comando, que recebe como entrada o caminho do arquivo e ao concluir a transmissão, imprime o status (“success” ou “error”) e termina.
+R7: O cliente deve transmitir o arquivo via UDP e limitar a taxa de transmissão a 1 Mbps.
+
+Análise, Projeto e Implementação
+
+Identifique eventuais aspectos, por exemplo requisitos não-funcionais, que ainda não foram especificados, mas que importam para um sistema robusto. Você pode propor estas definições.
+Estruture sua implementação para poder testar os diversos comportamentos do sistema, de preferência com testes unitários ou de integração.
+
